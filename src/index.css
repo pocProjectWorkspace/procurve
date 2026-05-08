@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 33% 97%;
+    --foreground: 232 40% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 232 40% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 40% 15%;
+
+    --primary: 232 70% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 216 25% 92%;
+    --secondary-foreground: 232 40% 20%;
+
+    --muted: 216 20% 94%;
+    --muted-foreground: 216 15% 50%;
+
+    --accent: 170 100% 37%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 216 20% 90%;
+    --input: 216 20% 90%;
+    --ring: 170 100% 37%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 232 70% 12%;
+    --sidebar-foreground: 216 30% 85%;
+    --sidebar-primary: 170 100% 37%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 232 50% 20%;
+    --sidebar-accent-foreground: 216 30% 90%;
+    --sidebar-border: 232 40% 18%;
+    --sidebar-ring: 170 100% 37%;
+
+    /* Custom tokens */
+    --navy: 232 70% 30%;
+    --navy-deep: 232 70% 12%;
+    --navy-light: 232 50% 20%;
+    --teal: 170 100% 37%;
+    --teal-light: 170 60% 90%;
+    --teal-glow: 170 100% 45%;
+    --surface: 0 0% 100%;
+    --surface-hover: 216 25% 96%;
+    --gold: 45 93% 47%;
+    --platinum: 170 70% 50%;
+    --silver: 216 15% 60%;
+
+    --gradient-navy: linear-gradient(135deg, hsl(232 70% 12%), hsl(232 70% 22%));
+    --gradient-teal: linear-gradient(135deg, hsl(170 100% 37%), hsl(170 80% 45%));
+    --gradient-hero: linear-gradient(135deg, hsl(232 70% 15%), hsl(232 60% 25%), hsl(170 80% 30%));
+    --shadow-card: 0 1px 3px 0 hsl(232 70% 12% / 0.06), 0 1px 2px -1px hsl(232 70% 12% / 0.06);
+    --shadow-elevated: 0 10px 25px -5px hsl(232 70% 12% / 0.1), 0 8px 10px -6px hsl(232 70% 12% / 0.08);
+    --shadow-teal: 0 4px 14px -3px hsl(170 100% 37% / 0.3);
+  }
+
+  .dark {
+    --background: 232 50% 8%;
+    --foreground: 216 30% 90%;
+
+    --card: 232 45% 12%;
+    --card-foreground: 216 30% 90%;
+
+    --popover: 232 45% 12%;
+    --popover-foreground: 216 30% 90%;
+
+    --primary: 170 100% 37%;
+    --primary-foreground: 232 70% 12%;
+
+    --secondary: 232 40% 18%;
+    --secondary-foreground: 216 30% 85%;
+
+    --muted: 232 35% 16%;
+    --muted-foreground: 216 15% 55%;
+
+    --accent: 170 100% 37%;
+    --accent-foreground: 232 70% 12%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 232 35% 18%;
+    --input: 232 35% 18%;
+    --ring: 170 100% 37%;
+
+    --sidebar-background: 232 55% 6%;
+    --sidebar-foreground: 216 30% 80%;
+    --sidebar-primary: 170 100% 37%;
+    --sidebar-primary-foreground: 232 70% 12%;
+    --sidebar-accent: 232 45% 14%;
+    --sidebar-accent-foreground: 216 30% 85%;
+    --sidebar-border: 232 40% 12%;
+    --sidebar-ring: 170 100% 37%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-body;
+    font-feature-settings: "cv11", "ss01";
+    font-size: 14px;
+    line-height: 1.43;
+  }
+
+  h1 {
+    @apply font-heading font-bold;
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  h2 {
+    @apply font-heading font-semibold;
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  h3 {
+    @apply font-heading font-semibold;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  small, .text-small {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+@layer utilities {
+  .text-gradient-teal {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(170 100% 37%), hsl(170 80% 50%));
+  }
+
+  .bg-navy-gradient {
+    background: var(--gradient-navy);
+  }
+
+  .bg-hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-teal {
+    box-shadow: var(--shadow-teal);
+  }
+
+  .animate-in {
+    animation: fadeSlideIn 0.3s ease-out;
+  }
+
+  @keyframes fadeSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

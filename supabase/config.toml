@@ -1,0 +1,19 @@
+project_id = "opirtzgzpoixdockgurg"
+
+[functions.candidate-chat]
+verify_jwt = false
+
+[functions.send-otp]
+verify_jwt = false
+
+[functions.verify-otp]
+verify_jwt = false
+
+[functions.jd-assistant]
+verify_jwt = false
+
+[functions.whatsapp-send]
+verify_jwt = false
+
+[functions.whatsapp-webhook]
+verify_jwt = false
